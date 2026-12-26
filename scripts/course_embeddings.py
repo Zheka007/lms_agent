@@ -4,7 +4,7 @@ import os
 
 import psycopg
 from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
+from agent.search import get_embedding_model
 
 load_dotenv()
 
@@ -40,7 +40,7 @@ with conn.cursor() as cur:
     )
     rows = cur.fetchall()
 
-model = SentenceTransformer(MODEL_NAME)
+model = get_embedding_model(MODEL_NAME)
 texts = []
 course_ids = []
 

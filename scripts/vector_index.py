@@ -4,7 +4,7 @@ import os
 
 import psycopg
 from dotenv import load_dotenv
-from sentence_transformers import SentenceTransformer
+from agent.search import get_embedding_model
 
 load_dotenv()
 
@@ -49,7 +49,7 @@ with conn.cursor() as cur:
     # Повышает качество поиска во время выполнения запроса.
     cur.execute("SET hnsw.ef_search = 40")
 
-model = SentenceTransformer(MODEL_NAME)
+model = get_embedding_model(MODEL_NAME)
 questions = [
     "курсы по машинному обучению и искусственному интеллекту",
     "термодинамика и передача тепла в инженерных системах",
